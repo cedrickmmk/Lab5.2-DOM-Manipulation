@@ -38,7 +38,7 @@ function setFieldState(inputEl, errorEl, message) {
     }
 }
 
-// 3. Individual field validation functions using Constraint Validation API
+// 3. Individual field validation functions 
 
 function validateUsername() {
     if (usernameInput.validity.valueMissing) {
@@ -95,7 +95,7 @@ function validateConfirmPassword() {
     return setFieldState(confirmPasswordInput, confirmPasswordError, '');
 }
 
-// 4. Real-time validation with 'input' event listeners
+// 4. Real-time validation with 'input'
 
 usernameInput.addEventListener('input', validateUsername);
 emailInput.addEventListener('input', validateEmail);
@@ -103,9 +103,43 @@ passwordInput.addEventListener('input', () => {
 validatePassword();
 
 // Re-check confirmPassword if user already started typing in it
-
 if (confirmPasswordInput.value.length > 0) {
 validateConfirmPassword();
 }
 });
 confirmPasswordInput.addEventListener('input', validateConfirmPassword);
+
+// 5. Form submission handler
+
+registrationForm.addEventListener('submit', (event) => {
+event.preventDefault();
+
+    const isUsernameValid = validateUsername();
+    const isEmailValid = validateEmail();
+    const isPasswordValid = validatePassword();
+    const isConfirmValid = validateConfirmPassword();
+
+    if (isUsernameValid && isEmailValid && isPasswordValid && isConfirmValid) {
+
+    // Save username to localStorage
+    localStorage.setItem('registeredUsername', usernameInput.value.trim());
+
+    alert('Registration successful! Your username has been saved.');
+
+    // Reset form and clear validation borders
+    registrationForm.reset();
+    [usernameInput, emailInput, passwordInput, confirmPasswordInput].forEach((input) => {
+    input.classList.remove('valid', 'invalid');
+    });
+
+    // Re-populate saved username so persistence is visible
+    usernameInput.value = localStorage.getItem('registeredUsername');
+    } else {
+
+    // Focus on the first invalid input field
+    const firstInvalid = registrationForm.querySelector('.invalid');
+    if (firstInvalid) {
+    firstInvalid.focus();
+    }
+    }
+});
