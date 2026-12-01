@@ -94,3 +94,18 @@ function validateConfirmPassword() {
 
     return setFieldState(confirmPasswordInput, confirmPasswordError, '');
 }
+
+// 4. Real-time validation with 'input' event listeners
+
+usernameInput.addEventListener('input', validateUsername);
+emailInput.addEventListener('input', validateEmail);
+passwordInput.addEventListener('input', () => {
+validatePassword();
+
+// Re-check confirmPassword if user already started typing in it
+
+if (confirmPasswordInput.value.length > 0) {
+validateConfirmPassword();
+}
+});
+confirmPasswordInput.addEventListener('input', validateConfirmPassword);
