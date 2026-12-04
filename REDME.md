@@ -2,6 +2,8 @@
 
 A responsive, client-side user registration form built with HTML5, CSS3, and vanilla JavaScript. It features real-time input validation using the Constraint Validation API, custom error messages, and `localStorage` persistence for the user's username.
 
+## [Live Demo](https://cedrickmmk.github.io/Lab5.2-DOM-Manipulation/)
+
 ## Features
 * **Real-Time Validation:** Validates username length, email format, password strength, and password confirmation as the user types.
 * **Constraint Validation API:** Uses `validity` properties (`valueMissing`, `tooShort`, `typeMismatch`, `patternMismatch`) paired with custom error spans.
@@ -25,3 +27,5 @@ A key challenge was keeping the "Confirm Password" error state accurate if a use
 ### 5. How did you ensure that custom error messages were user-friendly and displayed at the appropriate times?
 I placed a dedicated `<span class="error-message">` with a fixed `min-height: 1em` directly underneath each input so error text appears right next to the problem field without causing the layout to jump. Specific, actionable messages (such as explaining exact password character requirements) appear immediately during `input` events and clear automatically as soon as the user fixes the mistake.
 
+## Author
+**Cedrick Mbuyamba**
